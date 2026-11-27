@@ -36,6 +36,10 @@
     Ver Estoque
   </a>
 
+  <a href="#renda-extra" class="hero-link-renda">
+    💰 Ganhe renda extra indicando
+  </a>
+
 </header>
 
 <!-- INFOS -->
@@ -196,6 +200,59 @@
     <img src="feedbacks/IMG_1185.jpeg">
     <img src="feedbacks/IMG_1186.jpeg">
     <img src="feedbacks/IMG_1187.jpeg">
+  </div>
+
+</section>
+
+<!-- RENDA EXTRA / PARCEIROS -->
+<section class="renda-extra" id="renda-extra">
+
+  <div class="renda-header">
+    <span class="renda-tag">💰 Renda Extra</span>
+    <h2 class="renda-titulo">Ganhe comissão divulgando nos seus grupos de WhatsApp</h2>
+    <p class="renda-sub">
+      Compartilhe o catálogo da Baviera Imports nos seus grupos e receba
+      <b><span class="valor-comissao"></span> por cada iPhone vendido</b> pela sua indicação.
+    </p>
+  </div>
+
+  <div class="renda-passos">
+    <div class="passo">
+      <b>1</b>
+      <span>Digite seu nome e gere seu link exclusivo</span>
+    </div>
+    <div class="passo">
+      <b>2</b>
+      <span>Envie a mensagem pronta nos seus grupos de WhatsApp</span>
+    </div>
+    <div class="passo">
+      <b>3</b>
+      <span>Cliente comprou pelo seu link? Você recebe a comissão via Pix</span>
+    </div>
+  </div>
+
+  <div class="renda-gerador">
+    <label for="nome-parceiro">Seu nome</label>
+    <input id="nome-parceiro" type="text" placeholder="Ex: Maria Silva" maxlength="40" autocomplete="name">
+
+    <button id="gerar-link" class="renda-btn">Gerar meu link</button>
+
+    <div id="renda-resultado" class="renda-resultado" hidden>
+      <small>Seu link exclusivo:</small>
+      <div class="link-box" id="link-parceiro"></div>
+
+      <small>Mensagem pronta para os grupos:</small>
+      <textarea id="msg-grupo" rows="8" readonly></textarea>
+
+      <div class="renda-acoes">
+        <button id="copiar-msg" class="renda-btn secundario">Copiar mensagem</button>
+        <button id="enviar-grupo" class="renda-btn">Enviar nos grupos</button>
+      </div>
+
+      <button id="cadastrar-parceiro" class="renda-link">
+        Avisar a loja que sou parceiro(a) →
+      </button>
+    </div>
   </div>
 
 </section>
