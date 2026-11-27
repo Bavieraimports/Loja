@@ -78,7 +78,7 @@ body {
   margin-top: 28px;
   display: inline-block;
   background: #25d366;
-  color: #fff;
+  color: #0b0b0b;
   text-decoration: none;
   padding: 16px 28px;
   border-radius: 999px;
@@ -96,7 +96,7 @@ body {
 /* INFOS */
 .infos {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   padding: 20px 15px;
   opacity: 0;
   transform: translateY(20px);
@@ -111,9 +111,10 @@ body {
 .info {
   background: #181818;
   flex: 1;
-  padding: 14px;
+  padding: 12px 8px;
   border-radius: 16px;
-  font-size: 13px;
+  font-size: 12px;
+  text-align: center;
   border: 1px solid #252525;
   box-shadow: 0 6px 18px rgba(0,0,0,0.20);
 }
@@ -241,7 +242,7 @@ h2 {
 
 .card.selecionado .check {
   background: #25d366;
-  color: #fff;
+  color: #0b0b0b;
   border-color: #25d366;
 }
 
@@ -311,7 +312,6 @@ h2 {
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: 10px;
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x;
   cursor: grab;
@@ -344,7 +344,7 @@ h2 {
   left: 50%;
   transform: translateX(-50%);
   background: #25d366;
-  color: #fff;
+  color: #0b0b0b;
   border: none;
   border-radius: 40px;
   padding: 16px 26px;
@@ -438,6 +438,31 @@ h2 {
 .footer small {
   display: block;
   margin-top: 20px;
-  color: #555;
+  color: #8a8a8a;
   font-size: 12px;
+}
+
+.footer a {
+  color: #b5b5b5;
+}
+
+/* DICA CATALOGO */
+.dica-catalogo {
+  margin: 0 15px;
+  color: #b5b5b5;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card:focus-visible,
+#whats:focus-visible,
+.hero-btn:focus-visible {
+  outline: 3px solid #25d366;
+  outline-offset: 3px;
+}
+
+/* MENOS ANIMACAO */
+@media (prefers-reduced-motion: reduce) {
+  #whats { animation: none; }
+  .topo, .infos, .prova-social, .card { transition: none; }
 }

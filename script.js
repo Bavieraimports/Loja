@@ -3,36 +3,36 @@ const cards = document.querySelectorAll(".card");
 const botao = document.getElementById("whats");
 const contador = document.getElementById("contador");
 
-let selecionados = new Set();
+const selecionados = new Set();
 
 function toggleCard(card) {
-  if (card.classList.contains("selecionado")) {
-    card.classList.remove("selecionado");
-    selecionados.delete(card);
-  } else {
-    card.classList.add("selecionado");
-    selecionados.add(card);
-  }
+  const marcado = card.classList.toggle("selecionado");
+  card.setAttribute("aria-pressed", marcado);
+  if (marcado) selecionados.add(card);
+  else selecionados.delete(card);
   contador.textContent = selecionados.size || "";
 }
 
 cards.forEach(card => {
-  card.addEventListener("pointerdown", e => {
-    e.preventDefault();
-    toggleCard(card);
+  card.addEventListener("click", () => toggleCard(card));
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleCard(card);
+    }
   });
 });
 
 botao.addEventListener("click", () => {
+  let msg;
   if (selecionados.size === 0) {
-    alert("Selecione pelo menos um modelo");
-    return;
+    msg = "Olá! Vi o catálogo da Baviera Imports e quero saber mais sobre os iPhones disponíveis.";
+  } else {
+    msg = "Olá! Tenho interesse nos seguintes modelos:\n";
+    selecionados.forEach(card => {
+      msg += `- ${card.dataset.modelo} por ${card.dataset.preco}\n`;
+    });
   }
-
-  let msg = "Olá! Tenho interesse nos seguintes modelos:\n";
-  selecionados.forEach(card => {
-    msg += `- ${card.dataset.modelo} por ${card.dataset.preco}\n`;
-  });
 
   window.open(
     `https://wa.me/${telefone}?text=${encodeURIComponent(msg)}`,
@@ -49,28 +49,24 @@ window.addEventListener("load", () => {
     setTimeout(() => card.classList.add("mostrar"), i * 150);
   });
 });
-/* CARROSSEL AUTOMATICO */
-const feedbackContainer = document.querySelector(".feedback-container");
 
-let scrollAmount = 0;
+/* CARROSSEL AUTOMATICO (pausa quando o cliente mexe) */
+const feedbackContainer = document.querySelector(".feedback-container");
+const semAnimacao = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pausadoAte = 0;
+
+["pointerdown", "touchstart", "wheel"].forEach(ev =>
+  feedbackContainer.addEventListener(ev, () => { pausadoAte = Date.now() + 4000; }, { passive: true })
+);
 
 function autoScroll() {
-
-  scrollAmount += 1;
-
-  feedbackContainer.scrollTo({
-    left: scrollAmount,
-    behavior: "smooth"
-  });
-
-  /* VOLTA PRO COMEÇO */
-  if (
-    scrollAmount >=
-    feedbackContainer.scrollWidth - feedbackContainer.clientWidth
-  ) {
-    scrollAmount = 0;
+  if (Date.now() < pausadoAte) return;
+  const fim = feedbackContainer.scrollWidth - feedbackContainer.clientWidth;
+  if (feedbackContainer.scrollLeft >= fim - 1) {
+    feedbackContainer.scrollLeft = 0;
+  } else {
+    feedbackContainer.scrollLeft += 1;
   }
-
 }
 
-setInterval(autoScroll, 40);
+if (!semAnimacao) setInterval(autoScroll, 30);

@@ -69,11 +69,13 @@
 <!-- LINHA PREMIUM -->
 <div class="linha-catalogo"></div>
 
+<p class="dica-catalogo">👆 Toque nos modelos que você quer e depois em <b>Falar no WhatsApp</b></p>
+
 <!-- CATALOGO -->
 <div class="catalogo">
 
   <!-- iPhone 14 Pro Max -->
-  <div class="card" data-modelo="iPhone 14 Pro Max Branco 128GB (88%)" data-preco="R$ 3.499">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" data-modelo="iPhone 14 Pro Max Branco 128GB (88%)" data-preco="R$ 3.499">
 
     <div class="check">✓</div>
 
@@ -90,7 +92,7 @@
   </div>
 
   <!-- iPhone 14 Pro Max -->
-  <div class="card" data-modelo="iPhone 14 Pro Max Preto 128GB (88%)" data-preco="R$ 3.499">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" data-modelo="iPhone 14 Pro Max Preto 128GB (88%)" data-preco="R$ 3.499">
 
     <div class="check">✓</div>
 
@@ -107,7 +109,7 @@
   </div>
 
   <!-- iPhone 14 Pro Max -->
-  <div class="card" data-modelo="iPhone 14 Pro Max Roxo Profundo 256GB (85%)" data-preco="R$ 3.499">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" data-modelo="iPhone 14 Pro Max Roxo Profundo 256GB (85%)" data-preco="R$ 3.499">
 
     <div class="check">✓</div>
 
@@ -124,7 +126,7 @@
   </div>
 
     <!-- iPhone 14 Pro Max -->
-  <div class="card" data-modelo="iPhone 14 Pro Max Roxo Profundo 128GB (91%)" data-preco="R$ 3.499">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" data-modelo="iPhone 14 Pro Max Roxo Profundo 128GB (91%)" data-preco="R$ 3.499">
 
     <div class="check">✓</div>
 
@@ -141,7 +143,7 @@
   </div>
 
   <!-- iPhone 15 Pro Max -->
-  <div class="card" data-modelo="iPhone 15 Pro Max Azul 256GB (86%)" data-preco="R$ 4.099">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" data-modelo="iPhone 15 Pro Max Azul 256GB (86%)" data-preco="R$ 4.099">
 
     <div class="check">✓</div>
 
@@ -158,7 +160,7 @@
   </div>
 
   <!-- iPhone 16 Pro -->
-  <div class="card" data-modelo="iPhone 16 Pro Preto 256GB (90%)" data-preco="R$ 4.799">
+  <div class="card" role="button" tabindex="0" aria-pressed="false" data-modelo="iPhone 16 Pro Preto 256GB (90%)" data-preco="R$ 4.799">
 
     <div class="check">✓</div>
 
@@ -188,14 +190,14 @@
   </div>
 
   <div class="feedback-container">
-    <img src="feedbacks/IMG_1179.jpeg">
-    <img src="feedbacks/IMG_1181.jpeg">
-    <img src="feedbacks/IMG_1182.jpeg">
-    <img src="feedbacks/IMG_1183.jpeg">
-    <img src="feedbacks/IMG_1184.jpeg">
-    <img src="feedbacks/IMG_1185.jpeg">
-    <img src="feedbacks/IMG_1186.jpeg">
-    <img src="feedbacks/IMG_1187.jpeg">
+    <img src="feedbacks/IMG_1179.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1181.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1182.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1183.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1184.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1185.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1186.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
+    <img src="feedbacks/IMG_1187.jpeg" alt="Print de feedback de cliente no WhatsApp" loading="lazy">
   </div>
 
 </section>
@@ -204,7 +206,7 @@
 <footer class="footer">
 
   <small>
-    Baviera Imports • WhatsApp: (47) 99218-1482 • @bavieraimports
+    Baviera Imports • WhatsApp: <a href="https://wa.me/5547992181482">(47) 99218-1482</a> • <a href="https://instagram.com/bavieraimports">@bavieraimports</a>
   </small>
 
 </footer>
@@ -212,7 +214,7 @@
 <!-- BOTÃO -->
 <button id="whats">
   Falar no WhatsApp
-  <span id="contador" class="contador"></span>
+  <span id="contador" class="contador" aria-live="polite"></span>
 </button>
 
 <script src="script.js"></script>
